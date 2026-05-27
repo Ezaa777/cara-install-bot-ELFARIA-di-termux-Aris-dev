@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Elfaria Bot WA - Instalasi Termux + Ubuntu</title>
+    
+    <!-- ⭐ ICON UNTUK TAB BROWSER (FAVICON) ⭐ -->
+    <!-- GANTI link di bawah dengan URL gambar icon WA Anda yang benar -->
+    <link rel="icon" type="image/jpeg" href="https://c.termai.cc/i147/bFL5TBP.jpg">
+    <link rel="shortcut icon" type="image/jpeg" href="https://c.termai.cc/i147/bFL5TBP.jpg">
+    
+    <!-- ⭐ META TAG UNTUK PREVIEW DI WHATSAPP (OG IMAGE) ⭐ -->
+    <meta property="og:title" content="Elfaria Bot WA - Panduan Instalasi Termux">
+    <meta property="og:description" content="Cara install bot WhatsApp Elfaria di Termux pakai Ubuntu + Node.js 21. pairing kode dan bot siap digunakan!">
+    <meta property="og:image" content="https://c.termai.cc/i147/bFL5TBP.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="">
+    <meta property="og:type" content="website">
+    
+    <!-- Meta untuk Twitter (juga mempengaruhi preview) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Elfaria Bot WA - Panduan Instalasi">
+    <meta name="twitter:description" content="Instalasi mudah bot WhatsApp Elfaria di Termux dengan Ubuntu dan Node.js 21">
+    <meta name="twitter:image" content="https://c.termai.cc/i147/bFL5TBP.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', 'Fira Code', monospace, system-ui;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0f1e;
+            color: #eef4ff;
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            object-fit: cover;
+            filter: brightness(0.4) saturate(1.2);
+            pointer-events: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 30%, rgba(10, 15, 30, 0.7), rgba(0, 0, 0, 0.85));
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            backdrop-filter: blur(2px);
+            animation: fadeInUp 0.9s ease-out;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 2rem;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(120, 200, 255, 0.3);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, #C084FC, #60A5FA, #34D399);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #1e293b;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-family: monospace;
+            border-left: 3px solid #34d399;
+            margin-top: 0.5rem;
+        }
+
+        .step-card {
+            background: rgba(15, 25, 45, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid rgba(96, 165, 250, 0.4);
+            transition: all 0.2s ease;
+            box-shadow: 0 20px 35px -12px black;
+        }
+
+        .step-card:hover {
+            border-color: #60a5fa;
+            transform: translateY(-3px);
+            background: rgba(20, 35, 65, 0.8);
+        }
+
+        .step-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .step-num {
+            background: #3b82f6;
+            width: 38px;
+            height: 38px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #60a5fa;
+        }
+
+        pre {
+            background: #0b1120;
+            padding: 1rem;
+            border-radius: 1.2rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #bbf0d0;
+            border-left: 4px solid #34d399;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        code {
+            font-family: 'Fira Code', monospace;
+            background: #0f172a;
+            padding: 0.2rem 0.4rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #facc15;
+        }
+
+        .info-note {
+            background: #1e293b60;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            margin-top: 0.8rem;
+            border-left: 5px solid #34d399;
+        }
+
+        button.copy-btn {
+            background: #2d3a5e;
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+            float: right;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        button.copy-btn:hover {
+            background: #3b82f6;
+            transform: scale(0.96);
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background: #7c2d1220;
+            border-left: 5px solid #f97316;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            margin-top: 0.8rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 1.5rem;
+            border-top: 1px solid rgba(96, 165, 250, 0.3);
+            font-size: 0.9rem;
+        }
+
+        .dev {
+            background: linear-gradient(145deg, #f97316, #ec489a);
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 60px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        a {
+            color: #90e0ff;
+            text-decoration: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 1.9rem;
+            }
+            .step-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<video class="video-background" autoplay muted loop playsinline>
+    <source src="https://c.termai.cc/v123/YlC3on.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="container">
+    <div class="hero">
+        <h1>⚡ ELFARIA BOT WA ⚡</h1>
+        <p>Instalasi di Termux • Ubuntu (proot-distro) • Node.js 21</p>
+        <div class="badge">🤖 WhatsApp Multi-Device | Auto Reply | Fun Features</div>
+    </div>
+
+    <!-- step 1 -->
+    <div class="step-card">
+        <div class="step-title"><span class="step-num">1</span> 📦 Update & Install proot-distro</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="step1">📋 Salin</button>
+        </div>
+        <pre id="step1">pkg update && pkg upgrade -y
+pkg install proot-distro git -y
+proot-distro install ubuntu</pre>
+        <div class="info-note">✔️ <strong>Penjelasan:</strong> <code>proot-distro</code> memungkinkan kita menjalankan Ubuntu di Termux tanpa root. Setelah selesai, Ubuntu siap dipakai.</div>
+    </div>
+
+    <!-- step 2 - LOGIN (TERPISAH) -->
+    <div class="step-card">
+        <div class="step-title"><span class="step-num">2</span> 🐧 Login ke Ubuntu</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="step2_login">📋 Salin</button>
+        </div>
+        <pre id="step2_login">proot-distro login ubuntu</pre>
+        <div class="info-note">🔰 <strong>PENTING:</strong> Jalankan perintah di atas. Setelah login, prompt akan berubah menjadi <code>root@localhost:~#</code> — artinya kamu sudah BERADA di dalam Ubuntu. <strong>Semua perintah selanjutnya (step 3-6) dijalankan di dalam lingkungan Ubuntu ini.</strong></div>
+        <div class="warning-box">⚠️ Jangan keluar dari Ubuntu sebelum menyelesaikan semua instalasi! Jika terlanjur keluar, ketik <code>proot-distro login ubuntu</code> lagi.</div>
+    </div>
+
+    <!-- step 2b - Update Ubuntu (setelah login) -->
+    <div class="step-card">
+        <div class="step-title"><span class="step-num">3</span> 🔄 Update Ubuntu & Install Tools</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="step2_update">📋 Salin</button>
+        </div>
+        <pre id="step2_update">apt update && apt upgrade -y
+apt install curl wget git</pre>
+        <div class="info-note">⚡ Jalankan perintah ini <strong>setelah berada di dalam Ubuntu</strong> (setelah step 2). Ini akan mengupdate package list dan menginstall basic tools yang dibutuhkan.</div>
+    </div>
+
+    <!-- step 3 - NVM & Node 21 (sekarang step 4) -->
+    <div class="step-card">
+        <div class="step-title"><span class="step-num">4</span> 📥 Install NVM & Node.js v21</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="step3">📋 Salin</button>
+        </div>
+        <pre id="step3">curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+# load nvm ke sesi saat ini
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+# install node 21
+nvm install 21
+nvm alias default 21
+node -v   # harus menampilkan v21.x.x
+npm -v</pre>
+        <div class="info-note">📌 <strong>NVM (Node Version Manager)</strong> memudahkan gonta-ganti versi Node. Kita pakai <strong>Node.js 21</strong> karena kompatibel dengan library bot Elfaria. Jika perintah nvm tidak ditemukan setelah instalasi, ketik <code>source ~/.bashrc</code>.</div>
+    </div>
+
+    <!-- step 4 - Clone repo (step 5) -->
+    <div class="step-card">
+        <div class="step-title"><span class="step-num">5</span> 🧬 Clone Repository Bot Elfaria</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="step4">📋 Salin</button>
+        </div>
+        <pre id="step4">git clone https://github.com/aris11192w-star/Elfaria-bot-wa.git && cd Elfaria-bot-wa && cd Elfaria</pre>
+        <div class="info-note">⚠️ Pastikan kamu berada di dalam direktori <code>Elfaria</code> sebelum lanjut npm Install.</div>
+    </div>
+
+    <!-- step 5 - Install & Jalankan (step 6) -->
+    <div class="step-card">
+        <div class="step-title"><span class="step-num">6</span> 🚀 Install & Jalankan Bot (npm start)</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="step5">📋 Salin</button>
+        </div>
+        <pre id="step5">npm install
+npm start
+# atau jika package.json punya script berbeda:
+node index.js   # atau node main.js</pre>
+        <div class="info-note">✅ Saat pertama kali jalan, bot akan meminta 2 pilihan. pilih pairing dan masukkan no wa kalo nanti akan ada kode dan masuk kan kode itu melalui notif dari wa. Setelah sukses, bot siap merespon pesan!<br>
+🔁 Untuk menjalankan ulang: cukup <code>cd Elfaria-bot-wa && npm start</code> di dalam sesi Ubuntu Termux.<br>
+💡 Jika ada error terkait sharp/puppeteer, jalankan <code>npm install sharp --force</code> terlebih dahulu.</div>
+    </div>
+
+    <!-- step 6 - extra ffmpeg -->
+    <div class="step-card">
+        <div class="step-title">🎬 Ekstra: Install FFmpeg & WebP (jika bot butuh stiker)</div>
+        <div class="button-group">
+            <button class="copy-btn" data-code="stepExtra">📋 Salin</button>
+        </div>
+        <pre id="stepExtra">apt install ffmpeg</pre>
+        <div class="info-note">Beberapa fitur stiker memerlukan ffmpeg. Install di dalam Ubuntu (proot-distro) untuk support penuh.</div>
+    </div>
+
+    <!-- penutup & dev -->
+    <footer>
+        <p>✨ Panduan lengkap instalasi <strong>Elfaria Bot WA</strong> di Termux + Ubuntu + Node.js 21 ✨</p>
+        <p>🧪 Pastikan koneksi internet stabil, dan pairing dalam waktu 20 detik.</p>
+        <div class="dev">🧑‍💻 Developer : Aris | Elfaria-bot-wa</div>
+        <p style="margin-top: 12px; font-size:0.75rem;">⭐ Clone resmi: <a href="https://github.com/aris11192w-star/Elfaria-bot-wa.git" target="_blank">github.com/aris11192w-star/Elfaria-bot-wa</a> ⭐</p>
+    </footer>
+</div>
+
+<script>
+    // Fungsi copy yang sudah diperbaiki
+    document.querySelectorAll('.copy-btn').forEach(button => {
+        button.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            const codeId = this.getAttribute('data-code');
+            if (!codeId) return;
+            
+            const codeElement = document.getElementById(codeId);
+            if (!codeElement) return;
+            
+            let textToCopy = codeElement.innerText;
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = this.innerText;
+                this.innerText = "✅ Tersalin!";
+                this.style.background = "#10b981";
+                setTimeout(() => {
+                    this.innerText = originalText;
+                    this.style.background = "#2d3a5e";
+                }, 1500);
+            }).catch(err => {
+                console.error('Clipboard error:', err);
+                alert("Gagal menyalin, silakan salin manual dengan memblok teks.");
+            });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const video = document.querySelector('.video-background');
+        if(video) {
+            video.play().catch(e => console.log("Autoplay tidak diizinkan"));
+        }
+    });
+</script>
+</body>
+  </html>
